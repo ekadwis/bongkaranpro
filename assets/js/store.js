@@ -3,7 +3,7 @@
  * Works 100% on GitHub Pages, Vercel, Netlify, or any static folder without a database.
  */
 window.BPStore = (() => {
-    const OVERRIDE_KEY = 'bp_cms_override_v1';
+    const OVERRIDE_KEY = 'bp_cms_override_v2';
     const GH_CONFIG_KEY = 'bp_github_config_v1';
     const AUTH_SESSION_KEY = 'bp_admin_session_v1';
 

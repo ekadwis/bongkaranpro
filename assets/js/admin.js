@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const el = document.getElementById('toastMsg');
         if (!el) return;
         el.textContent = msg;
-        el.style.borderLeftColor = isError ? '#DC2626' : '#EB8900';
+        el.style.borderLeftColor = isError ? '#991B1B' : '#FFFFFF';
         el.classList.add('show');
         clearTimeout(el._timer);
         el._timer = setTimeout(() => el.classList.remove('show'), 4200);
@@ -154,9 +154,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             badge.style.borderColor = '#86EFAC';
             badge.innerHTML = `<i class="fab fa-github"></i> GitHub Sync Aktif: ${esc(cfg.repo)}`;
         } else {
-            badge.style.background = '#FEF3C7';
-            badge.style.color = '#92400E';
-            badge.style.borderColor = '#FCD34D';
+            badge.style.background = '#FEF2F2';
+            badge.style.color = '#991B1B';
+            badge.style.borderColor = '#FECACA';
             badge.innerHTML = `<i class="fas fa-bolt"></i> Mode Preview Instan (Klik untuk Hubungkan GitHub)`;
         }
     };
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <tr>
                 <td><img src="${esc(resolveImgSrc(p.image, '../'))}" class="table-thumb" alt=""></td>
                 <td>
-                    <strong style="color:#002363; display:block;">${esc(p.title)}</strong>
+                    <strong style="color:#991B1B; display:block;">${esc(p.title)}</strong>
                     <small style="color:#647084;"><i class="fas fa-location-dot"></i> ${esc(p.location)} ${p.client ? ' • ' + esc(p.client) : ''}</small>
                 </td>
                 <td>${esc(p.category || '-')}</td>
@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <tr>
                 <td><img src="${esc(resolveImgSrc(a.image, '../'))}" class="table-thumb" alt=""></td>
                 <td>
-                    <strong style="color:#002363; display:block;">${esc(a.title)}</strong>
+                    <strong style="color:#991B1B; display:block;">${esc(a.title)}</strong>
                     <small style="color:#647084;">${esc((a.excerpt || '').slice(0, 90))}...</small>
                 </td>
                 <td>${esc(a.category || '-')}</td>
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <img src="${esc(resolveImgSrc(g.image, '../'))}" alt="${esc(g.title)}">
                 <div class="admin-gal-info">
                     <div>
-                        <small style="color:#EB8900; font-weight:700; display:block; font-size:10.5px;">${esc(g.category || '')}</small>
+                        <small style="color:#DC2626; font-weight:700; display:block; font-size:10.5px;">${esc(g.category || '')}</small>
                         <span>${esc(g.title || '')}</span>
                     </div>
                     <button type="button" class="btn btn-sm btn-danger" data-del-gal="${esc(g.id)}" title="Hapus"><i class="fas fa-trash"></i></button>

@@ -1,8 +1,7 @@
 {
     "site_name": "BongkaranPro",
     "tagline": "Jasa Bongkar Bangunan & Jual - Beli Material Bekas Terpercaya",
-    "company_sub": "Spesialis Proyek Pembongkaran & Material Konstruksi Sejak 2009",
-    "established_year": 2009,
+    "company_sub": "Spesialis Proyek Pembongkaran & Material Konstruksi Terpercaya",
     "phone_display": "+62 819-3138-7551",
     "phone_wa": "6281931387551",
     "email": "bongkaranpro@gmail.com",
@@ -11,15 +10,10 @@
     "maps_embed_url": "https://maps.google.com/maps?q=DKI%20Jakarta%2C%20Indonesia&t=m&z=11&output=embed&iwloc=near",
     "wa_default_message": "Halo BongkaranPro, saya ingin konsultasi mengenai Jasa Bongkar Bangunan / Jual-Beli Material Bekas.",
     "about_title": "Tentang BongkaranPro",
-    "about_text": "Selamat datang di BongkaranPro, solusi terdepan dalam layanan jasa bongkar bangunan, jasa bongkar gedung, jasa bongkar rumah, pembongkaran partisi mall/perkantoran, serta jual-beli material bekas konstruksi. Berdiri sejak tahun 2009 di DKI Jakarta, kami telah berpengalaman lebih dari 17 tahun menangani ribuan proyek skala kecil, menengah, hingga gedung bertingkat di seluruh Indonesia.",
+    "about_text": "Selamat datang di BongkaranPro, solusi terdepan dalam layanan jasa bongkar bangunan, jasa bongkar gedung, jasa bongkar rumah, pembongkaran partisi mall/perkantoran, serta jual-beli material bekas konstruksi. Berdomisili di DKI Jakarta, kami telah dipercaya menangani ribuan proyek skala kecil, menengah, hingga gedung bertingkat di seluruh wilayah Indonesia.",
     "mission_title": "Misi Kami",
     "mission_text": "Misi kami adalah memberikan solusi pembongkaran bangunan yang aman, cepat, rapi, dan bernilai ekonomis terbaik. Kami berkomitmen menghadirkan perhitungan beli material eks-bongkaran yang jujur dan transparan serta mematuhi standar keselamatan kerja (K3) tertinggi di setiap lokasi proyek.",
     "stats": [
-        {
-            "number": "2009",
-            "suffix": "",
-            "label": "Berdiri & Beroperasi Aktif"
-        },
         {
             "number": "1.480",
             "suffix": "+",
@@ -34,6 +28,11 @@
             "number": "38",
             "suffix": " Prov",
             "label": "Jangkauan Seluruh Indonesia"
+        },
+        {
+            "number": "100",
+            "suffix": "%",
+            "label": "Aman, Rapi & Transparan"
         }
     ],
     "admin_username": "admin",

@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <li style="margin-bottom:14px;">
                     <img src="${esc(resolveImgSrc(item.image))}" alt="${esc(item.title || '')}">
                     <div>
-                        <a href="artikel.html?slug=${encodeURIComponent(item.slug || item.id || '')}" style="color:#002363;">
+                        <a href="artikel.html?slug=${encodeURIComponent(item.slug || item.id || '')}" style="color:#991B1B;">
                             ${esc(item.title || '')}
                         </a>
                         <small style="color:#666;">${esc(formatIndoDate(item.date || ''))}</small>
@@ -331,15 +331,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             let upList = projects.filter(p => p.status === 'upcoming');
             if (!upList.length) upList = projects.slice(0, 3);
             sidebarUpcoming.innerHTML = upList.slice(0, 3).map(up => `
-                <div style="padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #E2E6EE;">
-                    <span style="display:inline-block; background:#EB8900; color:#111; font-size:10.5px; font-weight:800; padding:2px 8px; text-transform:uppercase; margin-bottom:4px;">
+                <div style="padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #F3D6D6;">
+                    <span style="display:inline-block; background:#DC2626; color:#FFF; font-size:10.5px; font-weight:800; padding:2px 8px; text-transform:uppercase; margin-bottom:4px;">
                         ${esc(up.schedule_date || 'Segera')}
                     </span>
-                    <div style="font-size:13.5px; font-weight:700; color:#002363; line-height:1.35;">
+                    <div style="font-size:13.5px; font-weight:700; color:#991B1B; line-height:1.35;">
                         ${esc(up.title || '')}
                     </div>
                     <div style="font-size:12px; color:#666; margin-top:3px;">
-                        <i class="fas fa-location-dot" style="color:#EB8900;"></i> ${esc(up.location || '')}
+                        <i class="fas fa-location-dot" style="color:#DC2626;"></i> ${esc(up.location || '')}
                     </div>
                 </div>
             `).join('');
