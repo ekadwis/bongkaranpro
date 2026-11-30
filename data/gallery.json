@@ -1,0 +1,110 @@
+[
+    {
+        "id": "gal-01",
+        "title": "Duet Excavator CAT 320D Bongkar Gedung",
+        "category": "Alat Berat",
+        "image": "img/hero-duet-excavator-cat-02.jpg"
+    },
+    {
+        "id": "gal-02",
+        "title": "Pembongkaran Gedung Bertingkat Safety Net",
+        "category": "Bongkar Gedung",
+        "image": "img/hero-bongkar-gedung-cat-01.jpg"
+    },
+    {
+        "id": "gal-03",
+        "title": "Hydraulic Breaker Penghancur Beton",
+        "category": "Alat Berat",
+        "image": "img/profil-alat-berat-cat-01.jpg"
+    },
+    {
+        "id": "gal-04",
+        "title": "Bongkar Ruko Komersial Perkotaan",
+        "category": "Bongkar Ruko",
+        "image": "img/proyek-bongkar-ruko-01.jpg"
+    },
+    {
+        "id": "gal-05",
+        "title": "Perataan Lahan Pasca Bongkar CAT 311B",
+        "category": "Pembersihan Lahan",
+        "image": "img/lahan-bersih-pasca-bongkar-01.jpg"
+    },
+    {
+        "id": "gal-06",
+        "title": "Eksekusi Bongkar Interior Bangunan",
+        "category": "Bongkar Gedung",
+        "image": "img/proyek-bongkar-interior-gedung-01.jpg"
+    },
+    {
+        "id": "gal-07",
+        "title": "Muat Rangka Baja H-Beam dengan SANY",
+        "category": "Beli Scrap & Baja",
+        "image": "img/proyek-angkut-besi-wf-01.jpg"
+    },
+    {
+        "id": "gal-08",
+        "title": "Pemotongan Struktur Besi Baja Las Api",
+        "category": "Beli Scrap & Baja",
+        "image": "img/proyek-potong-besi-scrap-01.jpg"
+    },
+    {
+        "id": "gal-09",
+        "title": "Bongkar Partisi & Lantai Dalam Mall",
+        "category": "Partisi Mall",
+        "image": "img/proyek-bongkar-partisi-mall-01.jpg"
+    },
+    {
+        "id": "gal-10",
+        "title": "Bongkar Rumah Mewah 2 Lantai",
+        "category": "Bongkar Rumah",
+        "image": "img/proyek-bongkar-rumah-mewah-01.jpg"
+    },
+    {
+        "id": "gal-11",
+        "title": "Mobilisasi Armada Excavator ke Lokasi",
+        "category": "Alat Berat",
+        "image": "img/armada-mobilisasi-alat-berat-01.jpg"
+    },
+    {
+        "id": "gal-12",
+        "title": "Pembongkaran Atap Rumah Area Pusat Kota",
+        "category": "Bongkar Rumah",
+        "image": "img/proyek-bongkar-atap-rumah-01.jpg"
+    },
+    {
+        "id": "gal-13",
+        "title": "Tim Jackhammer & Standar K3 Gedung",
+        "category": "Bongkar Gedung",
+        "image": "img/proyek-bongkar-lantai-gedung-01.jpg"
+    },
+    {
+        "id": "gal-14",
+        "title": "Pengangkutan Puing & Besi dengan Dump Truck",
+        "category": "Angkut Puing",
+        "image": "img/proyek-angkut-scrap-puing-01.jpg"
+    },
+    {
+        "id": "gal-15",
+        "title": "Pemuatan Material Tanah & Puing Proyek",
+        "category": "Angkut Puing",
+        "image": "img/proyek-muat-dump-truck-01.jpg"
+    },
+    {
+        "id": "gal-16",
+        "title": "Penyortiran Besi Beton Eks-Bongkaran",
+        "category": "Beli Material",
+        "image": "img/material-besi-bongkaran-02.jpg"
+    },
+    {
+        "id": "gal-17",
+        "title": "Bongkar Struktur Lantai Atas SANY",
+        "category": "Bongkar Gedung",
+        "image": "img/proyek-bongkar-struktur-atas-01.jpg"
+    },
+    {
+        "id": "gal-18",
+        "title": "Material Kayu & Logam Hasil Bongkaran",
+        "category": "Beli Material",
+        "image": "img/material-kayu-logam-bekas-01.jpg"
+    }
+]

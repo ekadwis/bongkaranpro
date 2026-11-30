@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — BongkaranPro</title>
+    <link rel="icon" type="image/png" href="../img/logo-bongkaranpro.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+    <!-- LOGIN VIEW -->
+    <div class="login-screen" id="loginScreen" style="display:none;">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="../img/logo-bongkaranpro.png" alt="BongkaranPro">
+                <h1>Panel Admin BongkaranPro</h1>
+                <p>Kelola Jadwal Proyek Mendatang, Berita &amp; Galeri</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUser">Username</label>
+                    <input type="text" id="loginUser" class="form-control" placeholder="Masukkan username (admin)" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Password</label>
+                    <input type="password" id="loginPass" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+                </div>
+                <div id="loginError" style="display:none; color:#DC2626; font-size:12.5px; font-weight:700; margin-bottom:12px;"></div>
+                <button type="submit" class="btn btn-orange" style="width:100%; justify-content:center; padding:12px;">
+                    <i class="fas fa-right-to-bracket"></i> Masuk Dashboard
+                </button>
+            </form>
+
+            <div style="margin-top:18px; text-align:center; font-size:12.5px;">
+                <a href="../index.html" style="color:#002363; font-weight:700; text-decoration:none;">
+                    « Kembali ke Landing Page
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTHENTICATED DASHBOARD -->
+    <div class="admin-shell" id="dashboardShell" style="display:none;">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="../img/logo-bongkaranpro.png" alt="BongkaranPro">
+            </div>
+
+            <nav class="sidebar-nav">
+                <button type="button" class="nav-tab-btn active" data-tab="tab-projects">
+                    <i class="fas fa-hard-hat"></i> Kelola Proyek &amp; Jadwal
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-articles">
+                    <i class="fas fa-newspaper"></i> Kelola Berita / Artikel
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-gallery">
+                    <i class="fas fa-images"></i> Galeri Dokumentasi
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-github">
+                    <i class="fab fa-github"></i> Sinkronisasi GitHub
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="tab-settings">
+                    <i class="fas fa-sliders"></i> Pengaturan &amp; Akun
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../index.html" target="_blank" class="btn-view-site">
+                    <i class="fas fa-up-right-from-square"></i> Lihat Website Live
+                </a>
+                <button type="button" id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-power-off"></i> Keluar (Logout)
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <div class="topbar-admin">
+                <div>
+                    <h2>Dashboard Manajemen Konten</h2>
+                    <p style="font-size:13px; color:#647084;">Tanpa Database SQL — Siap jalan di GitHub Pages, Vercel, Netlify, maupun Hosting Biasa.</p>
+                </div>
+                <button type="button" id="syncStatusBadge" class="no-db-pill" style="cursor:pointer;">
+                    <i class="fab fa-github"></i> Memeriksa Mode Penyimpanan...
+                </button>
+            </div>
+
+            <!-- KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-card orange">
+                    <small>Proyek Mendatang</small>
+                    <strong id="kpiUpcoming">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <small>Sedang Dikerjakan</small>
+                    <strong id="kpiOngoing">0</strong>
+                </div>
+                <div class="kpi-card green">
+                    <small>Proyek Selesai</small>
+                    <strong id="kpiCompleted">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <small>Berita &amp; Artikel</small>
+                    <strong id="kpiArticles">0</strong>
+                </div>
+            </div>
+
+            <!-- TAB 1: PROJECTS CRUD -->
+            <section class="tab-panel active" id="tab-projects">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Daftar Proyek (Mendatang, Berjalan &amp; Selesai)</h3>
+                            <small style="color:#647084;">Tambahkan jadwal proyek mendatang yang akan ditangani agar langsung tampil di Landing Page.</small>
+                        </div>
+                        <button type="button" class="btn btn-orange" id="btnAddProject">
+                            <i class="fas fa-plus"></i> Tambah Proyek Baru
+                        </button>
+                    </div>
+
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Foto</th>
+                                    <th>Nama Proyek &amp; Lokasi</th>
+                                    <th>Kategori</th>
+                                    <th>Status &amp; Jadwal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTableBody">
+                                <tr><td colspan="5">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: ARTICLES CRUD -->
+            <section class="tab-panel" id="tab-articles">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Berita &amp; Artikel SEO</h3>
+                            <small style="color:#647084;">Kelola berita proyek terbaru dan artikel edukasi untuk meningkatkan trafik organik.</small>
+                        </div>
+                        <button type="button" class="btn btn-orange" id="btnAddArticle">
+                            <i class="fas fa-plus"></i> Tulis Artikel Baru
+                        </button>
+                    </div>
+
+                    <div class="data-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Thumbnail</th>
+                                    <th>Judul Artikel</th>
+                                    <th>Kategori</th>
+                                    <th>Tanggal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articlesTableBody">
+                                <tr><td colspan="5">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: GALLERY CRUD -->
+            <section class="tab-panel" id="tab-gallery">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Galeri Dokumentasi Pengerjaan</h3>
+                            <small style="color:#647084;">Upload foto dokumentasi lapangan baru untuk ditampilkan di seksi Galeri Landing Page.</small>
+                        </div>
+                    </div>
+
+                    <form id="galleryForm" style="background:#F8FAFC; border:1px solid #DCE2EC; padding:18px; margin-bottom:22px;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Judul / Keterangan Foto</label>
+                                <input type="text" name="title" id="gal_title" class="form-control" placeholder="Contoh: Bongkar Gedung 5 Lantai Sudirman" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Label Kategori</label>
+                                <input type="text" name="category" id="gal_category" class="form-control" value="Dokumentasi Proyek" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Upload Foto Baru (JPG/PNG/WEBP)</label>
+                                <input type="file" id="gal_file" accept="image/jpeg,image/png,image/webp" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btnUploadGal">
+                            <i class="fas fa-upload"></i> Upload ke Galeri
+                        </button>
+                    </form>
+
+                    <div class="admin-gallery-grid" id="adminGalleryGrid"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: GITHUB CLOUD SYNC -->
+            <section class="tab-panel" id="tab-github">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h3><i class="fab fa-github"></i> Sinkronisasi Otomatis ke Repository GitHub Pages</h3>
+                            <small style="color:#647084;">Tanpa token pun Anda sudah bisa mencoba CRUD secara instan di browser ini (Mode Preview). Hubungkan Token GitHub agar setiap simpan &amp; upload gambar langsung ter-commit permanen ke GitHub Pages untuk seluruh pengunjung!</small>
+                        </div>
+                    </div>
+
+                    <form id="githubConfigForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Repository GitHub (`username/nama-repo`)</label>
+                                <input type="text" id="gh_repo" class="form-control" placeholder="Contoh: budi/bongkaranpro">
+                            </div>
+                            <div class="form-group">
+                                <label>Branch Aktif GitHub Pages</label>
+                                <input type="text" id="gh_branch" class="form-control" value="main" placeholder="main">
+                            </div>
+                            <div class="form-group full">
+                                <label>GitHub Personal Access Token (Disimpan aman hanya di browser perangkat Anda)</label>
+                                <input type="password" id="gh_token" class="form-control" placeholder="github_pat_xxxx atau ghp_xxxx">
+                                <small style="display:block; margin-top:6px; color:#647084; font-size:12px;">
+                                    Cara buat cepat (30 detik): Buka <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>, pilih repo ini, dan aktifkan izin <strong>Contents: Read and write</strong>.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                            <button type="submit" class="btn btn-orange">
+                                <i class="fas fa-plug"></i> Simpan Koneksi GitHub
+                            </button>
+                            <button type="button" class="btn btn-primary" id="btnPushAllToGithub">
+                                <i class="fas fa-cloud-arrow-up"></i> Push Seluruh Data ke GitHub Sekarang
+                            </button>
+                            <button type="button" class="btn btn-outline" id="btnExportJson">
+                                <i class="fas fa-download"></i> Download Backup JSON
+                            </button>
+                            <button type="button" class="btn btn-danger" id="btnResetLocalPreview">
+                                <i class="fas fa-rotate-left"></i> Reset Cache Browser ke Data Repo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB 5: SETTINGS -->
+            <section class="tab-panel" id="tab-settings">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>Pengaturan Informasi Website &amp; Keamanan Admin</h3>
+                    </div>
+
+                    <form id="settingsForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Brand / Website</label>
+                                <input type="text" id="set_site_name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tagline Utama</label>
+                                <input type="text" id="set_tagline" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor Telepon / WhatsApp (Tampilan)</label>
+                                <input type="text" id="set_phone_display" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor WhatsApp API (Angka format 628xxx)</label>
+                                <input type="text" id="set_phone_wa" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat Email</label>
+                                <input type="email" id="set_email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Domisili Utama</label>
+                                <input type="text" id="set_address" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Cakupan Wilayah Layanan</label>
+                                <input type="text" id="set_coverage" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Pesan Otomatis Chat WhatsApp</label>
+                                <input type="text" id="set_wa_msg" class="form-control">
+                            </div>
+                            <div class="form-group full">
+                                <label>Deskripsi Tentang Kami</label>
+                                <textarea id="set_about_text" class="form-control"></textarea>
+                            </div>
+                            <div class="form-group full">
+                                <label>Deskripsi Misi Kami</label>
+                                <textarea id="set_mission_text" class="form-control"></textarea>
+                            </div>
+                        </div>
+
+                        <hr style="border:none; border-top:1px solid #DCE2EC; margin:20px 0;">
+                        <h4 style="color:#002363; margin-bottom:14px;">Angka Statistik Kredibilitas (Sejak 2009)</h4>
+                        <div class="form-grid" id="statsInputsContainer"></div>
+
+                        <hr style="border:none; border-top:1px solid #DCE2EC; margin:20px 0;">
+                        <h4 style="color:#002363; margin-bottom:14px;">Akun Login Admin</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Username Admin</label>
+                                <input type="text" id="set_admin_user" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password Baru (Kosongkan jika tidak ingin mengubah)</label>
+                                <input type="password" id="set_new_password" class="form-control" placeholder="Minimal 6 karakter">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange">
+                            <i class="fas fa-floppy-disk"></i> Simpan Pengaturan
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: PROJECT FORM -->
+    <div class="modal-backdrop" id="projectModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="projectModalTitle">Tambah Proyek Baru</h3>
+                <button type="button" class="btn btn-sm btn-outline" data-close="projectModal">✕</button>
+            </div>
+            <form id="projectForm">
+                <div class="modal-body">
+                    <input type="hidden" id="prj_id">
+                    <input type="hidden" id="prj_existing_image">
+
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label>Judul Proyek *</label>
+                            <input type="text" id="prj_title" class="form-control" placeholder="Contoh: Pembongkaran Gedung 5 Lantai & Beli Besi WF" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status Proyek *</label>
+                            <select id="prj_status" class="form-control">
+                                <option value="upcoming">📅 Proyek Mendatang (Akan Ditangani)</option>
+                                <option value="ongoing">🚧 Sedang Dikerjakan (On Progress)</option>
+                                <option value="completed">✅ Proyek Selesai (Portofolio)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Target Jadwal / Bulan Pelaksanaan</label>
+                            <input type="text" id="prj_schedule" class="form-control" placeholder="Contoh: Januari 2027 / Sedang Berjalan">
+                        </div>
+                        <div class="form-group">
+                            <label>Lokasi Proyek *</label>
+                            <input type="text" id="prj_location" class="form-control" placeholder="Contoh: Jakarta Selatan, DKI Jakarta" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori Layanan</label>
+                            <select id="prj_category" class="form-control">
+                                <option value="Jasa Bongkar Gedung">Jasa Bongkar Gedung</option>
+                                <option value="Jasa Bongkar Rumah">Jasa Bongkar Rumah</option>
+                                <option value="Bongkar Partisi & Mall">Bongkar Partisi &amp; Mall</option>
+                                <option value="Beli Scrap & Material">Beli Scrap &amp; Material</option>
+                                <option value="Beli Mesin Bekas">Beli Mesin Bekas</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Nama Klien / Sektor Industri (Opsional)</label>
+                            <input type="text" id="prj_client" class="form-control" placeholder="Contoh: PT Maju Jaya / Developer Properti">
+                        </div>
+                        <div class="form-group full">
+                            <label>Deskripsi Lingkup Pekerjaan</label>
+                            <textarea id="prj_description" class="form-control" placeholder="Jelaskan secara singkat rencana atau hasil pekerjaan pembongkaran..."></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Foto Proyek (Upload Baru atau Pilih dari Koleksi)</label>
+                            <div class="image-picker-box">
+                                <div class="image-preview-wrap">
+                                    <img src="../img/hero-bongkar-gedung-cat-01.jpg" id="prj_preview" class="image-preview-thumb" alt="Preview">
+                                    <div style="flex:1; min-width:220px;">
+                                        <input type="file" id="prj_file" accept="image/jpeg,image/png,image/webp" class="form-control" style="margin-bottom:8px;">
+                                        <button type="button" class="btn btn-sm btn-outline" id="btnTogglePrjMedia">
+                                            <i class="fas fa-folder-open"></i> Pilih dari Koleksi Foto
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="media-library-drawer" id="prjMediaDrawer">
+                                    <div class="media-grid" id="prjMediaGrid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-close="projectModal">Batal</button>
+                    <button type="submit" class="btn btn-orange" id="btnSaveProject"><i class="fas fa-check"></i> Simpan Proyek</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ARTICLE FORM -->
+    <div class="modal-backdrop" id="articleModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="articleModalTitle">Tulis Berita / Artikel Baru</h3>
+                <button type="button" class="btn btn-sm btn-outline" data-close="articleModal">✕</button>
+            </div>
+            <form id="articleForm">
+                <div class="modal-body">
+                    <input type="hidden" id="art_id">
+                    <input type="hidden" id="art_existing_image">
+
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label>Judul Berita / Artikel *</label>
+                            <input type="text" id="art_title" class="form-control" placeholder="Masukkan judul artikel..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <input type="text" id="art_category" class="form-control" value="Berita Proyek">
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Publikasi</label>
+                            <input type="date" id="art_date" class="form-control">
+                        </div>
+                        <div class="form-group full">
+                            <label>Penulis</label>
+                            <input type="text" id="art_author" class="form-control" value="Admin BongkaranPro">
+                        </div>
+                        <div class="form-group full">
+                            <label>Ringkasan Singkat (Opsional — otomatis terisi jika dikosongkan)</label>
+                            <textarea id="art_excerpt" class="form-control" style="min-height:68px;" placeholder="Ringkasan 1-2 kalimat yang tampil di kartu halaman depan..."></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <label>Isi Berita / Artikel *</label>
+                            <div class="editor-toolbar">
+                                <button type="button" class="btn btn-sm btn-outline" data-insert="<h3>Subjudul Bagian</h3>">+ Subjudul</button>
+                                <button type="button" class="btn btn-sm btn-outline" data-insert="<strong>teks tebal</strong>">+ Tebal</button>
+                                <button type="button" class="btn btn-sm btn-outline" data-insert="<ul><li>Poin pertama</li><li>Poin kedua</li></ul>">+ Daftar Poin</button>
+                            </div>
+                            <textarea id="art_content" class="form-control" style="min-height:190px;" placeholder="Tulis isi berita di sini (pisahkan antar paragraf dengan baris kosong, atau gunakan HTML)..." required></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Gambar Utama Artikel (Upload Baru atau Pilih dari Koleksi)</label>
+                            <div class="image-picker-box">
+                                <div class="image-preview-wrap">
+                                    <img src="../img/proyek-bongkar-gedung-01.jpg" id="art_preview" class="image-preview-thumb" alt="Preview">
+                                    <div style="flex:1; min-width:220px;">
+                                        <input type="file" id="art_file" accept="image/jpeg,image/png,image/webp" class="form-control" style="margin-bottom:8px;">
+                                        <button type="button" class="btn btn-sm btn-outline" id="btnToggleArtMedia">
+                                            <i class="fas fa-folder-open"></i> Pilih dari Koleksi Foto
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="media-library-drawer" id="artMediaDrawer">
+                                    <div class="media-grid" id="artMediaGrid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-close="articleModal">Batal</button>
+                    <button type="submit" class="btn btn-orange" id="btnSaveArticle"><i class="fas fa-paper-plane"></i> Simpan &amp; Terbitkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>
