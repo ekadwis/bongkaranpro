@@ -3,7 +3,7 @@
  * Works 100% on GitHub Pages, Vercel, Netlify, or any static folder without a database.
  */
 window.BPStore = (() => {
-    const OVERRIDE_KEY = 'bp_cms_override_v2';
+    const OVERRIDE_KEY = 'bp_cms_override_v3';
     const GH_CONFIG_KEY = 'bp_github_config_v1';
     const AUTH_SESSION_KEY = 'bp_admin_session_v1';
 
@@ -42,13 +42,14 @@ window.BPStore = (() => {
     }
 
     function waUrl(settings, customText) {
-        const phone = String(settings?.phone_wa || '6281931387551').replace(/[^0-9]/g, '');
+        let phone = String(settings?.phone_wa || '6285196135394').replace(/[^0-9]/g, '');
+        if (phone.startsWith('0')) phone = '62' + phone.slice(1);
         const msg = customText || settings?.wa_default_message || 'Halo BongkaranPro, saya ingin konsultasi jasa bongkar bangunan.';
         return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
     }
 
     function telUrl(settings) {
-        const phone = String(settings?.phone_display || '+6281931387551').replace(/[^0-9+]/g, '');
+        const phone = String(settings?.phone_display || '085196135394').replace(/[^0-9+]/g, '');
         return `tel:${phone}`;
     }
 
